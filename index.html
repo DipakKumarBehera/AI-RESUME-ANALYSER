@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer | Career Guidance</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🤖 <span>AI Resume Analyzer</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#analyzer">Analyze</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#analyzer" class="nav-btn">
+            Analyze Resume
+        </a>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                ✨ AI-Powered Career Guidance
+            </div>
+
+            <h1>
+                Discover Your
+                <span>Career Path 🚀</span>
+            </h1>
+
+            <p>
+                Upload your resume and let AI analyze your
+                education, skills, projects and experience
+                to help you discover suitable career paths,
+                job roles and skills to learn next.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#analyzer" class="primary-btn">
+                    🔍 Analyze My Resume
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>🎓</strong>
+                    <span>Student Friendly</span>
+                </div>
+
+                <div>
+                    <strong>🤖</strong>
+                    <span>AI Powered</span>
+                </div>
+
+                <div>
+                    <strong>🧭</strong>
+                    <span>Career Guidance</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="floating-card card-one">
+                🎯 Career Match
+                <strong>88%</strong>
+            </div>
+
+            <div class="resume-preview">
+
+                <div class="resume-icon">
+                    📄
+                </div>
+
+                <h3>Resume Analysis</h3>
+
+                <div class="preview-line"></div>
+                <div class="preview-line short"></div>
+                <div class="preview-line"></div>
+
+                <div class="preview-score">
+                    <span>Profile Strength</span>
+                    <strong>84%</strong>
+                </div>
+
+            </div>
+
+            <div class="floating-card card-two">
+                🧠 Skills Found
+                <strong>12+</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ANALYZER SECTION ================= -->
+
+    <section class="analyzer-section" id="analyzer">
+
+        <div class="section-heading">
+
+            <div class="section-badge">
+                STEP 1
+            </div>
+
+            <h2>
+                Analyze Your <span>Resume 📄</span>
+            </h2>
+
+            <p>
+                Upload your resume and discover what career
+                opportunities may match your profile.
+            </p>
+
+        </div>
+
+
+        <div class="upload-container">
+
+            <div class="upload-box" id="uploadBox">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <h3>
+                    Upload Your Resume
+                </h3>
+
+                <p>
+                    Drag & drop your PDF resume here
+                </p>
+
+                <span class="or">
+                    OR
+                </span>
+
+                <label for="resumeInput" class="upload-btn">
+                    📁 Choose Resume
+                </label>
+
+                <input
+                    type="file"
+                    id="resumeInput"
+                    accept=".pdf"
+                    hidden
+                >
+
+                <p class="file-info">
+                    PDF only • Maximum 10 MB
+                </p>
+
+                <div id="fileName"></div>
+
+            </div>
+
+
+            <button id="analyzeBtn" class="analyze-btn">
+                🔍 Analyze My Resume
+            </button>
+
+            <div id="loading" class="loading hidden">
+
+                <div class="spinner"></div>
+
+                <p>
+                    AI is analyzing your resume...
+                </p>
+
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="dashboard-section" id="dashboard">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <div class="section-badge">
+                    AI ANALYSIS
+                </div>
+
+                <h2>
+                    Your Career <span>Dashboard 📊</span>
+                </h2>
+
+                <p>
+                    Here's what our AI analysis found from your profile.
+                </p>
+
+            </div>
+
+            <button id="analyzeAnother" class="outline-btn">
+                🔄 Analyze Another
+            </button>
+
+        </div>
+
+
+        <!-- SCORE CARDS -->
+
+        <div class="score-grid">
+
+            <div class="score-card">
+
+                <div class="score-icon">
+                    📊
+                </div>
+
+                <div>
+                    <p>Resume Score</p>
+                    <h3 id="resumeScore">84%</h3>
+                    <span class="good">Good Profile</span>
+                </div>
+
+            </div>
+
+
+            <div class="score-card">
+
+                <div class="score-icon">
+                    🛡️
+                </div>
+
+                <div>
+                    <p>ATS Readiness</p>
+                    <h3 id="atsScore">88%</h3>
+                    <span class="good">Excellent</span>
+                </div>
+
+            </div>
+
+
+            <div class="score-card">
+
+                <div class="score-icon">
+                    💼
+                </div>
+
+                <div>
+                    <p>Profile Strength</p>
+                    <h3 id="profileScore">82%</h3>
+                    <span class="good">Strong</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CAREER PATHS -->
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card career-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="small-label">
+                            AI RECOMMENDATION
+                        </span>
+
+                        <h3>
+                            🧭 Career Paths to Explore
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div class="career-item">
+
+                    <div class="career-info">
+                        <span>💻</span>
+
+                        <div>
+                            <strong>Software Development</strong>
+                            <p>Programming • Web • Applications</p>
+                        </div>
+                    </div>
+
+                    <strong class="match">
+                        88%
+                    </strong>
+
+                </div>
+
+
+                <div class="career-item">
+
+                    <div class="career-info">
+                        <span>📊</span>
+
+                        <div>
+                            <strong>Data Analytics</strong>
+                            <p>Data • SQL • Visualization</p>
+                        </div>
+                    </div>
+
+                    <strong class="match">
+                        79%
+                    </strong>
+
+                </div>
+
+
+                <div class="career-item">
+
+                    <div class="career-info">
+                        <span>🤖</span>
+
+                        <div>
+                            <strong>AI / Machine Learning</strong>
+                            <p>Python • ML • AI</p>
+                        </div>
+                    </div>
+
+                    <strong class="match">
+                        74%
+                    </strong>
+
+                </div>
+
+
+                <div class="career-item">
+
+                    <div class="career-info">
+                        <span>☁️</span>
+
+                        <div>
+                            <strong>Cloud & DevOps</strong>
+                            <p>Cloud • Linux • Automation</p>
+                        </div>
+                    </div>
+
+                    <strong class="match">
+                        68%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE -->
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="small-label">
+                            PROFILE
+                        </span>
+
+                        <h3>
+                            👤 Profile Overview
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-row">
+                    <span>🎓 Education</span>
+                    <strong id="educationValue">
+                        B.Tech / Graduation
+                    </strong>
+                </div>
+
+                <div class="profile-row">
+                    <span>💼 Experience</span>
+                    <strong id="experienceValue">
+                        Fresher
+                    </strong>
+                </div>
+
+                <div class="profile-row">
+                    <span>🛠️ Projects</span>
+                    <strong id="projectsValue">
+                        3 Projects
+                    </strong>
+                </div>
+
+                <div class="profile-row">
+                    <span>🧠 Skills Detected</span>
+                    <strong id="skillsCount">
+                        12 Skills
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SKILLS -->
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="small-label">
+                            YOUR PROFILE
+                        </span>
+
+                        <h3>
+                            🧠 Skills Detected
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="skills-container" id="skillsContainer">
+
+                    <span class="skill">Python</span>
+                    <span class="skill">Java</span>
+                    <span class="skill">SQL</span>
+                    <span class="skill">HTML</span>
+                    <span class="skill">CSS</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">Machine Learning</span>
+                    <span class="skill">Git</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="small-label">
+                            SKILL GAP
+                        </span>
+
+                        <h3>
+                            ⚠️ Skills to Develop
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="skills-container">
+
+                    <span class="skill missing">
+                        Docker
+                    </span>
+
+                    <span class="skill missing">
+                        REST API
+                    </span>
+
+                    <span class="skill missing">
+                        Cloud
+                    </span>
+
+                    <span class="skill missing">
+                        System Design
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ROADMAP -->
+
+        <div class="dashboard-card roadmap-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span class="small-label">
+                        PERSONALIZED PLAN
+                    </span>
+
+                    <h3>
+                        🛣️ Your Career Roadmap
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="roadmap">
+
+                <div class="roadmap-step active">
+
+                    <div class="step-number">
+                        01
+                    </div>
+
+                    <div>
+                        <strong>Understand Your Current Skills</strong>
+
+                        <p>
+                            Review your existing technical and
+                            professional skills.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-line"></div>
+
+
+                <div class="roadmap-step">
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <div>
+                        <strong>Build Missing Skills</strong>
+
+                        <p>
+                            Focus on the skills that can strengthen
+                            your chosen career direction.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-line"></div>
+
+
+                <div class="roadmap-step">
+
+                    <div class="step-number">
+                        03
+                    </div>
+
+                    <div>
+                        <strong>Build Real Projects</strong>
+
+                        <p>
+                            Create practical projects to demonstrate
+                            your skills.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-line"></div>
+
+
+                <div class="roadmap-step">
+
+                    <div class="step-number">
+                        04
+                    </div>
+
+                    <div>
+                        <strong>Explore Career Opportunities</strong>
+
+                        <p>
+                            Explore relevant roles and opportunities
+                            based on your profile.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AI RECOMMENDATIONS -->
+
+        <div class="dashboard-card recommendations">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <span class="small-label">
+                        AI CAREER ASSISTANT
+                    </span>
+
+                    <h3>
+                        🤖 Personalized Recommendations
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="recommendation-grid">
+
+                <div class="recommendation">
+
+                    <span>📈</span>
+
+                    <div>
+                        <strong>Strengthen Your Projects</strong>
+
+                        <p>
+                            Add measurable results and technologies
+                            used in your projects.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation">
+
+                    <span>🧠</span>
+
+                    <div>
+                        <strong>Improve Your Skill Set</strong>
+
+                        <p>
+                            Focus on skills that frequently appear
+                            in your potential career paths.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation">
+
+                    <span>💻</span>
+
+                    <div>
+                        <strong>Practice Problem Solving</strong>
+
+                        <p>
+                            Regular coding and problem-solving practice
+                            can strengthen your technical profile.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation">
+
+                    <span>🚀</span>
+
+                    <div>
+                        <strong>Keep Building</strong>
+
+                        <p>
+                            Build practical projects and continuously
+                            update your resume.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+
+            <div class="section-badge">
+                FEATURES
+            </div>
+
+            <h2>
+                Everything You Need to
+                <span>Move Forward 🚀</span>
+            </h2>
+
+            <p>
+                One platform to understand your profile,
+                discover opportunities and improve your career readiness.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📄
+                </div>
+
+                <h3>
+                    Resume Analysis
+                </h3>
+
+                <p>
+                    Analyze your resume content, structure,
+                    skills and overall profile strength.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🧭
+                </div>
+
+                <h3>
+                    Career Discovery
+                </h3>
+
+                <p>
+                    Explore possible career paths based on
+                    your education, skills and profile.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Skill Gap Analysis
+                </h3>
+
+                <p>
+                    Identify skills that can strengthen your
+                    profile for potential career directions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🛣️
+                </div>
+
+                <h3>
+                    Career Roadmap
+                </h3>
+
+                <p>
+                    Get a structured learning and development
+                    roadmap based on your current profile.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <div class="section-badge">
+                ABOUT PROJECT
+            </div>
+
+            <h2>
+                Your Resume Can Be More Than
+                <span>A Document.</span>
+            </h2>
+
+            <p>
+                AI Resume Analyzer is designed to help students,
+                graduates and job seekers understand their current
+                profile and explore possible career directions.
+            </p>
+
+            <p>
+                The goal is not to decide your future for you.
+                Instead, the system provides data-driven guidance
+                so you can make better career decisions.
+            </p>
+
+        </div>
+
+
+        <div class="about-highlight">
+
+            <div>
+                <strong>🤖</strong>
+                <span>AI Powered</span>
+            </div>
+
+            <div>
+                <strong>🎓</strong>
+                <span>Student Friendly</span>
+            </div>
+
+            <div>
+                <strong>🌐</strong>
+                <span>For Everyone</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🤖 AI Resume Analyzer
+        </div>
+
+        <p>
+            AI-powered career guidance and resume intelligence.
+        </p>
+
+        <span>
+            © 2026 AI Resume Analyzer
+        </span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
